@@ -63,6 +63,10 @@ func RatelimitReportServiceFailureMode(logger *logr.Logger) FailureModeType {
 	return parseFailureModeValue("RATELIMIT_REPORT_SERVICE_FAILURE_MODE", FailureModeAllow, logger)
 }
 
+func MetricsEnabled() bool {
+	return os.Getenv("KUADRANT_METRICS_ENABLED") == "true"
+}
+
 func parseFailureModeValue(envVarName string, defaultValue FailureModeType, logger *logr.Logger) FailureModeType {
 	value := os.Getenv(envVarName)
 	if value == "" {
@@ -110,7 +114,8 @@ func BuildConfigForActionSet(actionSets []ActionSet, logger *logr.Logger) Config
 				Timeout:     ptr.To(RatelimitReportServiceTimeout()),
 			},
 		},
-		ActionSets: actionSets,
+		ActionSets:     actionSets,
+		MetricsEnabled: MetricsEnabled(),
 	}
 }
 

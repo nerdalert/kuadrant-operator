@@ -12,8 +12,9 @@ import (
 )
 
 type Config struct {
-	Services   map[string]Service `json:"services"`
-	ActionSets []ActionSet        `json:"actionSets"`
+	Services       map[string]Service `json:"services"`
+	ActionSets     []ActionSet        `json:"actionSets"`
+	MetricsEnabled bool               `json:"metricsEnabled,omitempty"`
 }
 
 func (c *Config) ToStruct() (*_struct.Struct, error) {
@@ -39,7 +40,7 @@ func (c *Config) ToJSON() (*apiextensionsv1.JSON, error) {
 }
 
 func (c *Config) EqualTo(other *Config) bool {
-	if len(c.Services) != len(other.Services) || len(c.ActionSets) != len(other.ActionSets) {
+	if len(c.Services) != len(other.Services) || len(c.ActionSets) != len(other.ActionSets) || c.MetricsEnabled != other.MetricsEnabled {
 		return false
 	}
 
